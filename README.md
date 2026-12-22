@@ -1,6 +1,6 @@
 # IMS Frontend
 
-React + TypeScript + Vite — интерфейс Industrial Equipment Monitoring System (AGENTS.md §4.2, §8).
+React + TypeScript + Vite — интерфейс Industrial Equipment Monitoring System.
 
 ## Запуск
 
@@ -15,8 +15,8 @@ pnpm dev
 
 ## Структура каркаса
 
-- `src/pages/` — страницы из AGENTS.md §8.3: Dashboard, Equipment, Sensors, Statistics, Notifications, Event Log, Login.
+- `src/pages/` — страницы Dashboard, Equipment, Sensors, Statistics, Notifications, Event Log, Login.
 - `src/App.tsx` — маршрутизация (react-router-dom) и боковая навигация.
-- `src/styles.css` — тёмная индустриальная тема (§8.2): переменные цветов, карточки, навигация.
+- `src/styles.css` — тёмная индустриальная тема: переменные цветов, карточки, навигация.
 
 Визуальный стиль и наполнение страниц — предмет дальнейшей разработки фронтенд-направлением.
