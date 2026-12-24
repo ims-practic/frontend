@@ -73,3 +73,10 @@ export function RequireAuth({ children }: { children: ReactNode }) {
 export function hasRole(role: RoleName | null, ...allowed: RoleName[]): boolean {
   return role !== null && allowed.includes(role);
 }
+
+// Защита маршрута по ролям: нет прав — переход на Dashboard.
+export function RequireRole({ roles, children }: { roles: RoleName[]; children: ReactNode }) {
+  const { role } = useAuth();
+  if (!hasRole(role, ...roles)) return <Navigate to="/" replace />;
+  return <>{children}</>;
+}

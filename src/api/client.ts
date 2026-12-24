@@ -16,6 +16,8 @@ import type {
   TelemetryReading,
   TokenResponse,
   User,
+  UserCreateForm,
+  UserUpdateForm,
 } from "./types";
 
 const TOKEN_KEY = "ims_token";
@@ -152,4 +154,9 @@ export const api = {
 
   // Сводка для Dashboard.
   dashboard: () => request<DashboardSummary>("GET", "/api/dashboard"),
+
+  // Пользователи (эндпоинты только для роли Admin; для остальных — 403).
+  listUsers: () => request<User[]>("GET", withParams("/api/users", { page_size: 200 })),
+  createUser: (data: UserCreateForm) => request<User>("POST", "/api/users", data),
+  updateUser: (id: number, data: UserUpdateForm) => request<User>("PATCH", `/api/users/${id}`, data),
 };
