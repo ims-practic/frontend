@@ -14,6 +14,26 @@ interface AppliedFilters {
 
 const EMPTY_FILTERS: AppliedFilters = { start: "", end: "", eventType: "", equipmentId: "" };
 
+// Русские подписи типов событий API (в API значения остаются на английском).
+const EVENT_TYPE_LABELS: Record<string, string> = {
+  user_login_success: "Вход в систему",
+  user_login_failure: "Ошибка входа",
+  user_created: "Создание пользователя",
+  user_updated: "Изменение пользователя",
+  equipment_created: "Создание оборудования",
+  equipment_updated: "Изменение оборудования",
+  equipment_deleted: "Удаление оборудования",
+  sensor_created: "Создание датчика",
+  sensor_updated: "Изменение датчика",
+  sensor_enabled: "Включение датчика",
+  sensor_disabled: "Выключение датчика",
+  emulation_started: "Запуск эмуляции",
+  emulation_stopped: "Остановка эмуляции",
+  emulation_failed: "Сбой эмуляции",
+  telemetry_received: "Показание датчика",
+  alert_triggered: "Обнаружение отклонения",
+};
+
 export function EventLog() {
   const [entries, setEntries] = useState<EventLogEntry[]>([]);
   const [equipment, setEquipment] = useState<Equipment[]>([]);
@@ -89,11 +109,17 @@ export function EventLog() {
           </label>
           <label className="field">
             <span>Тип события</span>
-            <input
+            <select
               value={filters.eventType}
               onChange={(e) => setFilters({ ...filters, eventType: e.target.value })}
-              placeholder="например, alert.created"
-            />
+            >
+              <option value="">Все</option>
+              {Object.entries(EVENT_TYPE_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
           </label>
           <label className="field">
             <span>Оборудование</span>
@@ -140,7 +166,7 @@ export function EventLog() {
                   {entries.map((entry) => (
                     <tr key={entry.id}>
                       <td>{formatTime(entry.created_at)}</td>
-                      <td className="cell-code">{entry.event_type}</td>
+                      <td>{EVENT_TYPE_LABELS[entry.event_type] ?? entry.event_type}</td>
                       <td>{entry.user_id ?? "—"}</td>
                       <td>{entry.equipment_id ?? "—"}</td>
                       <td>{entry.sensor_id ?? "—"}</td>
