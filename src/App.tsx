@@ -1,5 +1,6 @@
 import { NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AuthProvider, RequireAuth, RequireRole, hasRole, useAuth } from "./auth";
+import { ROLE_LABELS } from "./components/ui";
 import { Dashboard } from "./pages/Dashboard";
 import { Equipment } from "./pages/Equipment";
 import { EventLog } from "./pages/EventLog";
@@ -16,7 +17,7 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { to: "/", label: "Dashboard" },
+  { to: "/", label: "Панель мониторинга" },
   { to: "/equipment", label: "Оборудование" },
   { to: "/sensors", label: "Датчики" },
   { to: "/statistics", label: "Статистика" },
@@ -53,7 +54,7 @@ function Shell() {
         <div className="sidebar-bottom">
           <div className="user-info">
             <span className="user-name">{user?.full_name || user?.username || "Пользователь"}</span>
-            <span className="user-role">{user?.role.name ?? ""}</span>
+            <span className="user-role">{user?.role ? (ROLE_LABELS[user.role.name] ?? user.role.name) : ""}</span>
           </div>
           <button type="button" className="btn btn--ghost" onClick={logout}>
             Выйти

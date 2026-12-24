@@ -30,6 +30,13 @@ export const STATUS_LABELS: Record<string, string> = {
   resolved: "Решено",
 };
 
+// Русские подписи ролей API (в API значения остаются на английском).
+export const ROLE_LABELS: Record<string, string> = {
+  Operator: "Оператор",
+  Engineer: "Инженер",
+  Admin: "Администратор",
+};
+
 export const SIGNAL_TYPE_LABELS: Record<string, string> = {
   temperature: "Температура",
   voltage: "Напряжение",

@@ -82,7 +82,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new ApiError(0, "Backend недоступен: проверьте, запущен ли сервер (localhost:8000).");
+    throw new ApiError(0, "Сервер недоступен: проверьте, запущен ли он.");
   }
 
   // Протухший/неверный токен или нет прав — разлогин и переход на страницу входа.
