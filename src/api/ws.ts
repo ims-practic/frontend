@@ -82,7 +82,9 @@ function openSocket(): void {
     for (const handler of eventHandlers) handler(parsed);
   };
   ws.onclose = () => {
-    if (socket === ws) socket = null;
+    // Устаревший сокет (заменён новым, напр. при StrictMode-remount) — не переподключаться.
+    if (socket !== ws) return;
+    socket = null;
     if (eventHandlers.size === 0) return;
     setStatus("disconnected");
     scheduleReconnect();
