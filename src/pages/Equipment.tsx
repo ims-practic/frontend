@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api } from "../api/client";
 import { hasRole, useAuth } from "../auth";
 import type { Equipment, Sensor } from "../api/types";
-import { Badge, Empty, ErrorNote, Loading } from "../components/ui";
+import { Badge, Empty, ErrorNote, Loading, SIGNAL_TYPE_LABELS } from "../components/ui";
 
 // Форма: id === null — создание, иначе редактирование.
 interface EquipmentFormState {
@@ -268,7 +268,7 @@ export function Equipment() {
                         <tr>
                           <th>ID</th>
                           <th>Датчик</th>
-                          <th>Сигнал</th>
+                          <th>Тип параметра</th>
                           <th>Диапазон</th>
                           <th>Включён</th>
                         </tr>
@@ -279,7 +279,7 @@ export function Equipment() {
                             <td>{sensor.id}</td>
                             <td>{sensor.name}</td>
                             <td>
-                              {sensor.signal_type} ({sensor.unit})
+                              {SIGNAL_TYPE_LABELS[sensor.signal_type] ?? sensor.signal_type} ({sensor.unit})
                             </td>
                             <td>
                               {sensor.min_value} … {sensor.max_value}

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "../api/client";
 import { useTelemetryStream } from "../api/ws";
 import type { Sensor } from "../api/types";
-import { Empty, ErrorNote, Loading, formatTime, formatValue } from "../components/ui";
+import { Empty, ErrorNote, Loading, SIGNAL_TYPE_LABELS, formatTime, formatValue } from "../components/ui";
 
 // Выбор периода: значение — количество последних минут истории.
 const RANGES = [
@@ -160,7 +160,7 @@ export function Statistics() {
               <select value={sensorId ?? ""} onChange={(e) => setSensorId(Number(e.target.value))}>
                 {sensors.map((item) => (
                   <option key={item.id} value={item.id}>
-                    {item.name} ({item.signal_type})
+                    {item.name} ({SIGNAL_TYPE_LABELS[item.signal_type] ?? item.signal_type})
                   </option>
                 ))}
               </select>

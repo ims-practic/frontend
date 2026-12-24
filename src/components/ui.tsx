@@ -30,6 +30,15 @@ export const STATUS_LABELS: Record<string, string> = {
   resolved: "Решено",
 };
 
+export const SIGNAL_TYPE_LABELS: Record<string, string> = {
+  temperature: "Температура",
+  voltage: "Напряжение",
+  current: "Ток",
+  power: "Мощность",
+  frequency: "Частота",
+  pressure: "Давление",
+};
+
 export function Badge({ tone, children }: { tone: BadgeTone; children: ReactNode }) {
   return <span className={`badge badge--${tone}`}>{children}</span>;
 }

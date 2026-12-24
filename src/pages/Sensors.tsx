@@ -3,7 +3,7 @@ import { api } from "../api/client";
 import { useTelemetryFeed } from "../api/ws";
 import { hasRole, useAuth } from "../auth";
 import { SIGNAL_TYPES, SIGNAL_UNITS, type Equipment, type Sensor, type SignalType, type SignalUnit } from "../api/types";
-import { Badge, Empty, ErrorNote, Loading, formatTime, formatValue } from "../components/ui";
+import { Badge, Empty, ErrorNote, Loading, SIGNAL_TYPE_LABELS, formatTime, formatValue } from "../components/ui";
 
 // Поля формы — строки (значение из input), при отправке приводим через Number().
 interface SensorFormState {
@@ -165,14 +165,14 @@ export function Sensors() {
                 <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
               </label>
               <label className="field">
-                <span>Тип сигнала</span>
+                <span>Тип параметра</span>
                 <select
                   value={form.signal_type}
                   onChange={(e) => setForm({ ...form, signal_type: e.target.value as SignalType })}
                 >
                   {SIGNAL_TYPES.map((type) => (
                     <option key={type} value={type}>
-                      {type}
+                      {SIGNAL_TYPE_LABELS[type] ?? type}
                     </option>
                   ))}
                 </select>
@@ -243,7 +243,7 @@ export function Sensors() {
                 <tr>
                   <th>Оборудование</th>
                   <th>Датчик</th>
-                  <th>Сигнал</th>
+                  <th>Тип параметра</th>
                   <th>Диапазон</th>
                   <th>Предупр.</th>
                   <th>Критич.</th>
@@ -262,7 +262,7 @@ export function Sensors() {
                       <td>{equipmentById.get(sensor.equipment_id)?.name ?? `#${sensor.equipment_id}`}</td>
                       <td>{sensor.name}</td>
                       <td>
-                        {sensor.signal_type} ({sensor.unit})
+                        {SIGNAL_TYPE_LABELS[sensor.signal_type] ?? sensor.signal_type} ({sensor.unit})
                       </td>
                       <td>
                         {sensor.min_value} … {sensor.max_value}
