@@ -17,6 +17,30 @@
   box-sizing: border-box;
 }
 
+/* Тёмный скроллбар для всех прокручиваемых контейнеров (списки, таблицы). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--surface-2);
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -516,6 +540,45 @@ h2 {
   .content {
     padding: 14px;
   }
+}
+
+/* Все страницы: страница остаётся на месте, прокрутка происходит внутри списков и таблиц. */
+.layout {
+  height: 100vh;
+}
+
+.sidebar {
+  overflow-y: auto;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.content > * {
+  flex-shrink: 0;
+}
+
+/* Карточка с таблицей растягивается на остаток высоты, таблица прокручивается внутри. */
+.content > .card:has(> .table-wrap) {
+  flex: 1 1 0;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.content > .card:has(> .table-wrap) > *:not(.table-wrap) {
+  flex-shrink: 0;
+}
+
+.content > .card:has(> .table-wrap) > .table-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 /* Уважение к prefers-reduced-motion. */
