@@ -75,8 +75,11 @@ export function hasRole(role: RoleName | null, ...allowed: RoleName[]): boolean 
 }
 
 // Защита маршрута по ролям: нет прав — переход на Dashboard.
+// Пока сессия восстанавливается (role ещё null), страницу не редиректим —
+// иначе при прямом заходе на защищённый URL пользователь улетает на Dashboard.
 export function RequireRole({ roles, children }: { roles: RoleName[]; children: ReactNode }) {
-  const { role } = useAuth();
+  const { role, loading } = useAuth();
+  if (loading) return null;
   if (!hasRole(role, ...roles)) return <Navigate to="/" replace />;
   return <>{children}</>;
 }
