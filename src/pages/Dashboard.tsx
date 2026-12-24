@@ -2,7 +2,17 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client";
 import { useAlertStream, useTelemetryFeed } from "../api/ws";
 import type { Alert, DashboardSummary, Equipment, Sensor, TelemetryQuality } from "../api/types";
-import { Badge, Empty, ErrorNote, Loading, formatTime, formatValue, type BadgeTone } from "../components/ui";
+import {
+  Badge,
+  Empty,
+  ErrorNote,
+  Loading,
+  SEVERITY_LABELS,
+  STATUS_LABELS,
+  formatTime,
+  formatValue,
+  type BadgeTone,
+} from "../components/ui";
 
 const QUALITY_LABELS: Record<TelemetryQuality, string> = {
   good: "норма",
@@ -139,10 +149,14 @@ export function Dashboard() {
                     <td>{formatTime(alert.triggered_at)}</td>
                     <td>{sensorById.get(alert.sensor_id)?.name ?? `#${alert.sensor_id}`}</td>
                     <td>
-                      <Badge tone={alert.severity === "critical" ? "error" : "warn"}>{alert.severity}</Badge>
+                      <Badge tone={alert.severity === "critical" ? "error" : "warn"}>
+                        {SEVERITY_LABELS[alert.severity] ?? alert.severity}
+                      </Badge>
                     </td>
                     <td>
-                      <Badge tone={alert.status === "firing" ? "error" : "info"}>{alert.status}</Badge>
+                      <Badge tone={alert.status === "firing" ? "error" : "info"}>
+                        {STATUS_LABELS[alert.status] ?? alert.status}
+                      </Badge>
                     </td>
                     <td>{alert.message}</td>
                   </tr>

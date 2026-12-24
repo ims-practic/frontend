@@ -3,7 +3,16 @@ import { api } from "../api/client";
 import { useAlertStream } from "../api/ws";
 import { hasRole, useAuth } from "../auth";
 import type { Alert, AlertStatus, Equipment, Sensor } from "../api/types";
-import { Badge, Empty, ErrorNote, Loading, formatTime, type BadgeTone } from "../components/ui";
+import {
+  Badge,
+  Empty,
+  ErrorNote,
+  Loading,
+  SEVERITY_LABELS,
+  STATUS_LABELS,
+  formatTime,
+  type BadgeTone,
+} from "../components/ui";
 
 const STATUS_FILTERS: { value: AlertStatus | "all"; label: string }[] = [
   { value: "all", label: "Все" },
@@ -133,11 +142,15 @@ export function Notifications() {
                     <td>{formatTime(alert.triggered_at)}</td>
                     <td>{sensorLabel(alert.sensor_id)}</td>
                     <td>
-                      <Badge tone={SEVERITY_TONE[alert.severity] ?? "neutral"}>{alert.severity}</Badge>
+                      <Badge tone={SEVERITY_TONE[alert.severity] ?? "neutral"}>
+                        {SEVERITY_LABELS[alert.severity] ?? alert.severity}
+                      </Badge>
                     </td>
                     <td>{alert.message}</td>
                     <td>
-                      <Badge tone={STATUS_TONE[alert.status] ?? "neutral"}>{alert.status}</Badge>
+                      <Badge tone={STATUS_TONE[alert.status] ?? "neutral"}>
+                        {STATUS_LABELS[alert.status] ?? alert.status}
+                      </Badge>
                     </td>
                     <td>
                       <div className="row-actions">

@@ -18,6 +18,18 @@ export function ErrorNote({ error }: { error: unknown }) {
 
 export type BadgeTone = "ok" | "warn" | "error" | "info" | "neutral";
 
+// Русские подписи для enum-значений API (в API значения остаются на английском).
+export const SEVERITY_LABELS: Record<string, string> = {
+  warning: "Предупреждение",
+  critical: "Критично",
+};
+
+export const STATUS_LABELS: Record<string, string> = {
+  firing: "Активно",
+  acknowledged: "Подтверждено",
+  resolved: "Решено",
+};
+
 export function Badge({ tone, children }: { tone: BadgeTone; children: ReactNode }) {
   return <span className={`badge badge--${tone}`}>{children}</span>;
 }

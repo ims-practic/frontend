@@ -99,9 +99,16 @@ function subscribe(handler: EventHandler): () => void {
     eventHandlers.delete(handler);
     if (eventHandlers.size === 0) {
       clearTimeout(reconnectTimer);
-      socket?.close();
+      const ws = socket;
       socket = null;
       setStatus("disconnected");
+      if (ws?.readyState === WebSocket.OPEN) {
+        ws.close();
+      } else if (ws) {
+        // StrictMode-remount: закрывать CONNECTING-сокет нельзя — браузер логирует
+        // "WebSocket is closed before the connection is established". Закроем при open.
+        ws.onopen = () => ws.close();
+      }
     }
   };
 }
