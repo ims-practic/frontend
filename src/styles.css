@@ -51,17 +51,22 @@ body {
 }
 
 h1 {
-  font-size: 22px;
-  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 h2 {
-  font-size: 16px;
-  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 14px;
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  letter-spacing: -0.01em;
 }
 
 /* Раскладка: сайдбар + контент. */
@@ -110,8 +115,7 @@ h2 {
 
 .nav-link.active {
   color: var(--text);
-  background: var(--surface-2);
-  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-2));
 }
 
 .sidebar-bottom {
@@ -152,6 +156,7 @@ h2 {
   border-radius: 8px;
   padding: 18px;
   margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
   animation: card-fade-in 0.2s ease-out;
 }
 
@@ -198,17 +203,17 @@ h2 {
 .stat-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--border);
   border-radius: 8px;
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-.stat-card--ok { border-left-color: var(--ok); }
-.stat-card--warn { border-left-color: var(--warn); }
-.stat-card--error { border-left-color: var(--error); }
+.stat-card--ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
+.stat-card--warn { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 8%, var(--surface)); }
+.stat-card--error { border-color: var(--error); background: color-mix(in srgb, var(--error) 8%, var(--surface)); }
 
 .stat-value {
   font-size: 26px;
@@ -325,7 +330,12 @@ h2 {
   padding: 8px 14px;
   font-size: 14px;
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .btn:hover:not(:disabled) {
@@ -341,11 +351,13 @@ h2 {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .btn--primary:hover:not(:disabled) {
   background: #3d78e8;
   border-color: #3d78e8;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .btn--ghost {
@@ -527,8 +539,7 @@ h2 {
   }
 
   .nav-link.active {
-    border-left: none;
-    border-bottom: 3px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface-2));
   }
 
   .sidebar-bottom {
