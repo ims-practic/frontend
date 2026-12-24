@@ -1,6 +1,7 @@
 // WebSocket-клиент для /ws/telemetry: одно общее соединение на всех подписчиков,
-// автопереподключение с экспоненциальной задержкой. Токен передаётся query-параметром
-// (так требует Backend; при неверном токене соединение закрывается кодом 1008).
+// автопереподключение с экспоненциальной задержкой. Токен передаётся в подпротоколе
+// Sec-WebSocket-Protocol ("bearer", <token>), а не в query-параметре — чтобы не
+// светиться в логах; при неверном токене Backend отклоняет соединение.
 
 import { useEffect, useRef, useState } from "react";
 import { getToken } from "./client";
@@ -63,8 +64,8 @@ function openSocket(): void {
     return;
   }
   setStatus("connecting");
-  const url = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/telemetry?token=${encodeURIComponent(token)}`;
-  const ws = new WebSocket(url);
+  const url = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/telemetry`;
+  const ws = new WebSocket(url, ["bearer", token]);
   socket = ws;
   ws.onopen = () => {
     attempts = 0;
