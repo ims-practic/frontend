@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api } from "../api/client";
 import { hasRole, useAuth } from "../auth";
 import type { Equipment, Sensor } from "../api/types";
-import { Badge, Empty, ErrorNote, Loading, SIGNAL_TYPE_LABELS } from "../components/ui";
+import { Badge, ConfirmDialog, Empty, ErrorNote, Loading, SIGNAL_TYPE_LABELS } from "../components/ui";
 
 // Форма: id === null — создание, иначе редактирование.
 interface EquipmentFormState {
@@ -39,6 +39,8 @@ export function Equipment() {
   const [formError, setFormError] = useState<unknown>(null);
   const [expanded, setExpanded] = useState<number[]>([]);
   const [sensorsByEquipment, setSensorsByEquipment] = useState<Record<number, Sensor[] | undefined>>({});
+  // Подтверждение деактивации (вместо window.confirm).
+  const [confirmRemove, setConfirmRemove] = useState<Equipment | null>(null);
 
   const load = useCallback(() => {
     setLoading(true);
@@ -80,8 +82,14 @@ export function Equipment() {
     }
   };
 
-  const removeItem = async (item: Equipment) => {
-    if (!window.confirm(`Деактивировать оборудование «${item.name}»? История сохранится в архиве.`)) return;
+  const removeItem = (item: Equipment) => {
+    setConfirmRemove(item);
+  };
+
+  const confirmRemoveItem = async () => {
+    if (!confirmRemove) return;
+    const item = confirmRemove;
+    setConfirmRemove(null);
     try {
       await api.deleteEquipment(item.id);
       load();
@@ -116,6 +124,16 @@ export function Equipment() {
       </div>
 
       <ErrorNote error={error} />
+
+      {confirmRemove && (
+        <ConfirmDialog
+          title="Деактивация оборудования"
+          message={`Деактивировать оборудование «${confirmRemove.name}»? История сохранится в архиве.`}
+          confirmLabel="Деактивировать"
+          onConfirm={confirmRemoveItem}
+          onCancel={() => setConfirmRemove(null)}
+        />
+      )}
 
       {form && (
         <section className="card">

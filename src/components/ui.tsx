@@ -1,6 +1,6 @@
 // Небольшие переиспользуемые UI-элементы и форматтеры.
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 export function Loading() {
   return <p className="muted">Загрузка…</p>;
@@ -50,4 +50,44 @@ export function formatTime(iso: string): string {
 // Decimal может приехать строкой — приводим через Number() перед отображением.
 export function formatValue(value: number | string): string {
   return Number(value).toLocaleString("ru-RU", { maximumFractionDigits: 3 });
+}
+
+interface ConfirmDialogProps {
+  title: string;
+  message: string;
+  confirmLabel: string;
+  onConfirm: () => void;
+  onCancel: () => void;
+}
+
+// Тематическое диалоговое подтверждение вместо window.confirm:
+// Escape и клик по подложке отменяют, фокус встаёт на кнопку подтверждения.
+export function ConfirmDialog({ title, message, confirmLabel, onConfirm, onCancel }: ConfirmDialogProps) {
+  const confirmRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    confirmRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onCancel();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [onCancel]);
+
+  return (
+    <div className="modal-overlay" onClick={onCancel}>
+      <div className="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title">
+        <h2 id="confirm-dialog-title">{title}</h2>
+        <p>{message}</p>
+        <div className="row-actions">
+          <button ref={confirmRef} type="button" className="btn btn--primary" onClick={onConfirm}>
+            {confirmLabel}
+          </button>
+          <button type="button" className="btn" onClick={onCancel}>
+            Отмена
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 }

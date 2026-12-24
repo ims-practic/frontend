@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api } from "../api/client";
 import { useAuth } from "../auth";
 import type { User } from "../api/types";
-import { Badge, Empty, ErrorNote, Loading, formatTime } from "../components/ui";
+import { Badge, ConfirmDialog, Empty, ErrorNote, Loading, formatTime } from "../components/ui";
 
 // Идентификаторы ролей заданы сидом в Backend main.py (Operator=1, Engineer=2, Admin=3);
 // отдельного эндпоинта списка ролей в API нет.
@@ -36,6 +36,8 @@ export function Users() {
   const [error, setError] = useState<unknown>(null);
   const [form, setForm] = useState<UserFormState | null>(null);
   const [formError, setFormError] = useState<unknown>(null);
+  // Подтверждение блокировки/разблокировки (вместо window.confirm).
+  const [confirm, setConfirm] = useState<{ item: User; action: string } | null>(null);
 
   const load = useCallback(() => {
     setLoading(true);
@@ -76,9 +78,14 @@ export function Users() {
   };
 
   const toggleActive = (item: User) => {
-    const action = item.is_active ? "Заблокировать" : "Разблокировать";
-    if (!window.confirm(`${action} пользователя «${item.username}»?`)) return;
-    patchUser(item.id, { is_active: !item.is_active });
+    setConfirm({ item, action: item.is_active ? "Заблокировать" : "Разблокировать" });
+  };
+
+  const confirmToggle = async () => {
+    if (!confirm) return;
+    const { item } = confirm;
+    setConfirm(null);
+    await patchUser(item.id, { is_active: !item.is_active });
   };
 
   return (
@@ -91,6 +98,20 @@ export function Users() {
       </div>
 
       <ErrorNote error={error} />
+
+      {confirm && (
+        <ConfirmDialog
+          title={`${confirm.action} пользователя`}
+          message={`${confirm.action} пользователя «${confirm.item.username}»?\n${
+            confirm.action === "Заблокировать"
+              ? "Пользователь не сможет войти в систему, пока его не разблокируют."
+              : "Пользователь снова сможет войти в систему."
+          }`}
+          confirmLabel={confirm.action}
+          onConfirm={confirmToggle}
+          onCancel={() => setConfirm(null)}
+        />
+      )}
 
       {form && (
         <section className="card">
