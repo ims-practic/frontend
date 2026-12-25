@@ -26,6 +26,22 @@ export interface LoginRequest {
   password: string;
 }
 
+// Формы управления пользователями (POST/PATCH /api/users, доступна только Admin).
+export interface UserCreateForm {
+  username: string;
+  full_name: string;
+  password: string;
+  role_id: number;
+  is_active: boolean;
+}
+
+export interface UserUpdateForm {
+  full_name?: string;
+  password?: string;
+  role_id?: number;
+  is_active?: boolean;
+}
+
 export interface TokenResponse {
   access_token: string;
   token_type: string;

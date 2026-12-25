@@ -216,7 +216,8 @@ export function Sensors() {
               </label>
             </div>
             <p className="hint">
-              Backend проверяет: min &lt; max, пороги в диапазоне, |предупреждение| &lt; |критический|.
+              Сервер проверит: минимум &lt; максимум, пороги в диапазоне датчика, |порог предупреждения| &lt; |критический
+              порог|.
             </p>
             <ErrorNote error={formError} />
             <div className="row-actions">

@@ -60,7 +60,7 @@ export function Dashboard() {
   if (error != null) {
     return (
       <section className="card">
-        <h1>Dashboard</h1>
+        <h1>Панель мониторинга</h1>
         <ErrorNote error={error} />
         <button type="button" className="btn" onClick={load}>
           Повторить
@@ -95,13 +95,13 @@ export function Dashboard() {
   return (
     <>
       <div className="page-head">
-        <h1>Dashboard</h1>
+        <h1>Панель мониторинга</h1>
         <span className={`ws-indicator ws-indicator--${wsStatus}`}>
           <span className="ws-dot" />
           {wsStatus === "connected"
-            ? "Real-time: онлайн"
+            ? "Онлайн"
             : wsStatus === "connecting"
-              ? "Подключение к real-time…"
+              ? "Подключение…"
               : "Нет соединения (переподключение)"}
         </span>
       </div>

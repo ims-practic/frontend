@@ -34,7 +34,7 @@ export function Login() {
     <div className="login-wrap">
       <form className="card login-card" onSubmit={onSubmit}>
         <h1>IMS — вход в систему</h1>
-        <p className="hint">Industrial Equipment Monitoring System</p>
+        <p className="hint">Система мониторинга промышленного оборудования</p>
         <label className="field">
           <span>Имя пользователя</span>
           <input

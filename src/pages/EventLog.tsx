@@ -93,7 +93,7 @@ export function EventLog() {
         <h1>Журнал событий</h1>
       </div>
 
-      <section className="card">
+      <section className="card card--auto">
         <form className="filters" onSubmit={onApply}>
           <label className="field">
             <span>С</span>
